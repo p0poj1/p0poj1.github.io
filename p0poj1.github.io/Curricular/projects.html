@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects &amp; Works | Muhammad Fauzi Adabi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand"><span>&lt;/&gt;</span> FauziAdabi</a>
+      <ul class="nav-links">
+        <li><a href="index.html">01. Home</a></li>
+        <li><a href="about.html">02. About &amp; Qualities</a></li>
+        <li><a href="academic.html">03. Academic</a></li>
+        <li><a href="projects.html" class="active">04. Projects</a></li>
+        <li><a href="showcase.html">05. Multimedia</a></li>
+        <li><a href="contact.html">06. Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn">☀️ Light</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <span class="eyebrow">04. SELECTED WORKS</span>
+      <h1>University, Technical &amp; Freelance Projects</h1>
+      <p class="subtitle">Filter by domain or search by technology to inspect projects built at UTeM and beyond.</p>
+    </div>
+
+    <!-- Interactive Menu Selection + Live Search -->
+    <div class="controls-bar">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Works (6)</button>
+        <button class="filter-btn" data-filter="web">Web &amp; Systems</button>
+        <button class="filter-btn" data-filter="cpp">C++ &amp; Database</button>
+        <button class="filter-btn" data-filter="ai">AI &amp; Design</button>
+        <button class="filter-btn" data-filter="freelance">Freelance</button>
+      </div>
+      <input type="text" id="projectSearch" class="search-input" placeholder="Search tech (e.g. Laravel, MySQL, C++)..." />
+    </div>
+
+    <div class="grid-2">
+      <article class="card project-card" data-category="web">
+        <span class="eyebrow">UTeM WORKSHOP II</span>
+        <h3>Smart Employee Health &amp; Task Monitoring System</h3>
+        <p style="color:var(--text-secondary); font-size:0.95rem;">
+          Collaborative software platform integrating employee task tracking with real-time wellness telemetry and BLE bridge data synchronization.
+        </p>
+        <div class="badge-group">
+          <span class="badge">Full-Stack Web</span>
+          <span class="badge">GitHub Workflow</span>
+          <span class="badge">System Architecture</span>
+        </div>
+      </article>
+
+      <article class="card project-card" data-category="cpp">
+        <span class="eyebrow">DATABASE &amp; PROGRAMMING</span>
+        <h3>KOSISWA Stock Management System (ksms_db)</h3>
+        <p style="color:var(--text-secondary); font-size:0.95rem;">
+          Console-driven inventory application built for Koperasi SISWA UTeM featuring CRUDS operations, input validation loops, ASCII UI framing, and SQL reporting.
+        </p>
+        <div class="badge-group">
+          <span class="badge">C++</span>
+          <span class="badge">MySQL</span>
+          <span class="badge">CLI UX</span>
+        </div>
+      </article>
+
+      <article class="card project-card" data-category="web">
+        <span class="eyebrow">WEB APPLICATION</span>
+        <h3>Laravel Breeze Authentication &amp; Portal</h3>
+        <p style="color:var(--text-secondary); font-size:0.95rem;">
+          Role-ready web application scaffolded on Laravel with secure session authentication, Blade templating, and Laragon/MySQL backend integration.
+        </p>
+        <div class="badge-group">
+          <span class="badge">PHP</span>
+          <span class="badge">Laravel</span>
+          <span class="badge">MySQL</span>
+        </div>
+      </article>
+
+      <article class="card project-card" data-category="ai">
+        <span class="eyebrow">ARTIFICIAL INTELLIGENCE</span>
+        <h3>Audio-Based SDG Machine Learning Prototype</h3>
+        <p style="color:var(--text-secondary); font-size:0.95rem;">
+          Trained an acoustic classification model using Google Teachable Machine aligned with UN Sustainable Development Goals for real-time audio recognition.
+        </p>
+        <div class="badge-group">
+          <span class="badge">Machine Learning</span>
+          <span class="badge">Teachable Machine</span>
+          <span class="badge">SDG</span>
+        </div>
+      </article>
+
+      <article class="card project-card" data-category="ai">
+        <span class="eyebrow">SOFTWARE ENGINEERING</span>
+        <h3>Community Crisis Response &amp; Resource System (SRS)</h3>
+        <p style="color:var(--text-secondary); font-size:0.95rem;">
+          Produced complete Software Requirements Specification, use-case modeling, and interface workflows for flood disaster resource coordination.
+        </p>
+        <div class="badge-group">
+          <span class="badge">SRS Documentation</span>
+          <span class="badge">UML &amp; EERD</span>
+          <span class="badge">UI Prototyping</span>
+        </div>
+      </article>
+
+      <article class="card project-card" data-category="freelance">
+        <span class="eyebrow">FREELANCE / FAMILY BUSINESS</span>
+        <h3>Johor Bahru Homestay Booking &amp; Promo System</h3>
+        <p style="color:var(--text-secondary); font-size:0.95rem;">
+          Designed a streamlined digital booking workflow and promotional landing structure to simplify guest inquiries and reservation management in Johor Bahru.
+        </p>
+        <div class="badge-group">
+          <span class="badge">Digital Workflow</span>
+          <span class="badge">UX Optimization</span>
+          <span class="badge">Hospitality</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>Muhammad Fauzi Adabi &bull; BITM2313 Human-Computer Interaction</p>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

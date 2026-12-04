@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multimedia Showcase | Muhammad Fauzi Adabi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand"><span>&lt;/&gt;</span> FauziAdabi</a>
+      <ul class="nav-links">
+        <li><a href="index.html">01. Home</a></li>
+        <li><a href="about.html">02. About &amp; Qualities</a></li>
+        <li><a href="academic.html">03. Academic</a></li>
+        <li><a href="projects.html">04. Projects</a></li>
+        <li><a href="showcase.html" class="active">05. Multimedia</a></li>
+        <li><a href="contact.html">06. Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn">☀️ Light</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <span class="eyebrow">05. MULTIMEDIA &amp; INTERACTIVE ARTIFACTS</span>
+      <h1>Visual Artifacts, Diagrams &amp; UI Demos</h1>
+      <p class="subtitle">Interactive previews of database models, custom virtual interfaces, and system walkthroughs.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:2rem;">
+      <!-- Interactive Artifact 1: SVG System Architecture -->
+      <div class="card">
+        <span class="eyebrow">INTERACTIVE DIAGRAM</span>
+        <h3>3-Tier Web &amp; Database Architecture</h3>
+        <svg viewBox="0 0 420 150" style="width:100%; height:auto; margin:1rem 0; background:var(--bg-primary); border-radius:8px; border:1px solid var(--border);">
+          <rect x="20" y="45" width="105" height="60" rx="8" fill="#0284c7" />
+          <text x="72" y="79" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Client UI</text>
+          <line x1="125" y1="75" x2="158" y2="75" stroke="#38bdf8" stroke-width="2" />
+          <rect x="158" y="45" width="105" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" />
+          <text x="210" y="79" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Laravel / C++</text>
+          <line x1="263" y1="75" x2="295" y2="75" stroke="#38bdf8" stroke-width="2" />
+          <rect x="295" y="45" width="105" height="60" rx="8" fill="#10b981" />
+          <text x="347" y="79" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">MySQL DB</text>
+        </svg>
+        <button class="btn btn-outline preview-trigger"
+          data-title="3-Tier Application Architecture"
+          data-desc="Separates presentation (HTML/CSS/JS or C++ CLI), business logic (Laravel controllers / validation loops), and normalized MySQL storage for maintainability and security.">
+          Inspect Architecture Details
+        </button>
+      </div>
+
+      <!-- Interactive Artifact 2: Dual-Legend Virtual Keyboard Mini-Demo -->
+      <div class="card">
+        <span class="eyebrow">HCI INPUT PROTOTYPE</span>
+        <h3>Dual-Legend Virtual Arabic / QWERTY Pad</h3>
+        <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.8rem;">Click any key below to test immediate visual &amp; text output feedback:</p>
+        <input type="text" id="kbdOutput" class="form-control" readonly placeholder="Typed Arabic characters appear here..." style="margin-bottom:0.8rem; text-align:right; font-size:1.1rem;" />
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:1rem;">
+          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ض'">ض (Q)</button>
+          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ص'">ص (W)</button>
+          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ث'">ث (E)</button>
+          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ق'">ق (R)</button>
+          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ف'">ف (T)</button>
+          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += ' '">Space</button>
+          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value = ''">Clear</button>
+        </div>
+        <button class="btn btn-outline preview-trigger"
+          data-title="Dual-Legend Virtual Keyboard HCI Rationale"
+          data-desc="Reduces cognitive load for non-native typists by pairing standard QWERTY physical key legends with Arabic glyphs directly on each keycap.">
+          View HCI Design Notes
+        </button>
+      </div>
+    </div>
+
+    <!-- Multimedia Audio Walkthrough Player -->
+    <div class="card">
+      <span class="eyebrow">MULTIMEDIA INTEGRATION</span>
+      <h3>Interactive Pitch &amp; Demo Walkthrough</h3>
+      <p style="color:var(--text-secondary); margin-bottom:1rem;">
+        Embedded HTML5 multimedia container ready for project screen-recordings or voiceover walkthroughs (supports MP4/WebM video and MP3/WAV audio).
+      </p>
+      <div style="background:var(--bg-primary); border:1px dashed var(--accent); border-radius:8px; padding:1.5rem; text-align:center;">
+        <p style="font-family:monospace; color:var(--accent); margin-bottom:0.5rem;">[ Multimedia Demo Player Ready — KOSISWA &amp; Workshop II Walkthrough ]</p>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">Tip: Drop any local <code>demo.mp4</code> into an <code>assets/</code> folder and link it via <code>&lt;video controls src="assets/demo.mp4"&gt;</code>.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="mediaLightbox" class="modal-backdrop">
+    <div class="modal-box">
+      <span class="eyebrow">ARTIFACT INSPECTOR</span>
+      <h2 id="lightboxTitle">Title</h2>
+      <p id="lightboxDesc" style="color:var(--text-secondary); margin:1rem 0 1.5rem;"></p>
+      <button id="closeLightbox" class="btn btn-primary">Close Preview</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Muhammad Fauzi Adabi &bull; BITM2313 Human-Computer Interaction</p>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
