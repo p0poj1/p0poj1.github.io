@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+function initPageFeatures() {  
   // 1. Theme Persistence (Direct Manipulation)
   const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
@@ -102,4 +102,42 @@ document.addEventListener('DOMContentLoaded', () => {
       contactForm.reset();
     });
   }
+}
+
+// 6. Keep Address Bar Clean
+document.addEventListener('click', async (e) => {
+  const link = e.target.closest('a');
+  if (!link) return;
+
+  const href = link.getAttribute('href');
+  if (!href || !href.endsWith('.html') || href.startsWith('http')) return;
+
+  e.preventDefault();
+
+  try {
+    const response = await fetch(href);
+    if (!response.ok) return;
+
+    const html = await response.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+    const newMain = doc.querySelector('main');
+    const currentMain = document.querySelector('main');
+    if (newMain && currentMain) {
+      currentMain.innerHTML = newMain.innerHTML;
+    }
+
+    // Sync page title and active navbar state
+    document.title = doc.title;
+    document.querySelectorAll('.nav-links a').forEach((navLink) => {
+      navLink.classList.toggle('active', navLink.getAttribute('href') === href);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    initPageFeatures();
+  } catch (err) {
+    window.location.href = href;
+  }
 });
+
+document.addEventListener('DOMContentLoaded', initPageFeatures);
