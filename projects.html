@@ -60,6 +60,18 @@
           <span class="badge">GitHub Workflow</span>
           <span class="badge">System Architecture</span>
         </div>
+        <div class="card-footer-action">
+          <button type="button" class="btn btn-outline btn-sm case-study-trigger"
+            aria-haspopup="dialog" aria-controls="projectModal"
+            data-title="Smart Employee Health & Task Monitoring System"
+            data-eyebrow="UTeM WORKSHOP II"
+            data-role="Full-Stack Developer (4-Member Agile Team)"
+            data-problem="Organizations often track task productivity and employee well-being in disconnected tools, delaying early fatigue detection and workload balancing."
+            data-solution="Built a unified web platform combining task assignment dashboards with real-time wearable BLE wellness telemetry, role-based access, and collaborative GitHub branching workflows."
+            data-stack="Full-Stack Web, BLE Telemetry Bridge, REST API, GitHub Workflow">
+            View Case Study →
+          </button>
+        </div>
       </article>
 
       <article class="card project-card" data-category="cpp">
@@ -72,6 +84,18 @@
           <span class="badge">C++</span>
           <span class="badge">MySQL</span>
           <span class="badge">CLI UX</span>
+        </div>
+        <div class="card-footer-action">
+          <button type="button" class="btn btn-outline btn-sm case-study-trigger"
+            aria-haspopup="dialog" aria-controls="projectModal"
+            data-title="KOSISWA Stock Management System (ksms_db)"
+            data-eyebrow="DATABASE & PROGRAMMING"
+            data-role="Lead Systems Programmer & Database Designer"
+            data-problem="Manual stock tracking for Koperasi SISWA UTeM led to slow inventory audits, data entry errors, and inconsistent sales reporting."
+            data-solution="Engineered a C++ console engine connected to a normalized MySQL schema (ksms_db) with strict input validation loops, structured ASCII tables, full CRUDS operations, and automated SQL stock summaries."
+            data-stack="C++, MySQL (ksms_db), SQL Reporting, CLI UX Design">
+            View Case Study →
+          </button>
         </div>
       </article>
 
@@ -86,6 +110,18 @@
           <span class="badge">Laravel</span>
           <span class="badge">MySQL</span>
         </div>
+        <div class="card-footer-action">
+          <button type="button" class="btn btn-outline btn-sm case-study-trigger"
+            aria-haspopup="dialog" aria-controls="projectModal"
+            data-title="Laravel Breeze Authentication & Portal"
+            data-eyebrow="WEB APPLICATION"
+            data-role="Backend & Full-Stack Developer"
+            data-problem="Web portals require secure authentication, password hashing, and clean separation of routes and views before domain features can scale safely."
+            data-solution="Scaffolded a modular Laravel Breeze portal with CSRF-protected session auth, reusable Blade components, Eloquent ORM migrations, and local Laragon/MySQL deployment."
+            data-stack="PHP, Laravel, Blade, MySQL, Laragon">
+            View Case Study →
+          </button>
+        </div>
       </article>
 
       <article class="card project-card" data-category="ai">
@@ -98,6 +134,18 @@
           <span class="badge">Machine Learning</span>
           <span class="badge">Teachable Machine</span>
           <span class="badge">SDG</span>
+        </div>
+        <div class="card-footer-action">
+          <button type="button" class="btn btn-outline btn-sm case-study-trigger"
+            aria-haspopup="dialog" aria-controls="projectModal"
+            data-title="Audio-Based SDG Machine Learning Prototype"
+            data-eyebrow="ARTIFICIAL INTELLIGENCE"
+            data-role="ML Prototype Developer"
+            data-problem="Environmental and community sound events tied to UN SDG monitoring are hard to classify in real time without specialized hardware."
+            data-solution="Curated labeled audio samples and trained a browser-runnable acoustic classifier with Google Teachable Machine, achieving low-latency real-time prediction feedback."
+            data-stack="Machine Learning, Google Teachable Machine, Web Audio, UN SDG">
+            View Case Study →
+          </button>
         </div>
       </article>
 
@@ -112,6 +160,18 @@
           <span class="badge">UML &amp; EERD</span>
           <span class="badge">UI Prototyping</span>
         </div>
+        <div class="card-footer-action">
+          <button type="button" class="btn btn-outline btn-sm case-study-trigger"
+            aria-haspopup="dialog" aria-controls="projectModal"
+            data-title="Community Crisis Response & Resource System (SRS)"
+            data-eyebrow="SOFTWARE ENGINEERING"
+            data-role="Requirements Analyst & UI Prototyper"
+            data-problem="During flood emergencies, uncoordinated relief requests and unclear system requirements slow down resource allocation to affected communities."
+            data-solution="Authored an IEEE-aligned SRS document with UML use-case diagrams, EERD data modeling, and low-friction emergency reporting UI prototypes."
+            data-stack="IEEE SRS, UML Use Cases, EERD Modeling, UI Wireframing">
+            View Case Study →
+          </button>
+        </div>
       </article>
 
       <article class="card project-card" data-category="freelance">
@@ -125,7 +185,42 @@
           <span class="badge">UX Optimization</span>
           <span class="badge">Hospitality</span>
         </div>
+        <div class="card-footer-action">
+          <button type="button" class="btn btn-outline btn-sm case-study-trigger"
+            aria-haspopup="dialog" aria-controls="projectModal"
+            data-title="Johor Bahru Homestay Booking & Promo System"
+            data-eyebrow="FREELANCE / FAMILY BUSINESS"
+            data-role="Digital Operations & UX Designer"
+            data-problem="Prospective guests had to exchange lengthy back-and-forth messages to confirm room availability, pricing, and location details."
+            data-solution="Created a clear promotional landing flow and structured inquiry process that surfaces amenities, availability, and direct booking steps upfront."
+            data-stack="Digital Operations, UX Optimization, Conversion Flow, Hospitality">
+            View Case Study →
+          </button>
+        </div>
       </article>
+    </div>
+
+    <div id="projectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" aria-hidden="true">
+      <div class="modal-box">
+        <span id="projectModalEyebrow" class="eyebrow">CASE STUDY</span>
+        <h2 id="projectModalTitle">Project Title</h2>
+        <p id="projectModalRole" class="modal-meta"></p>
+        <div class="case-study-section">
+          <h3>Problem</h3>
+          <p id="projectModalProblem"></p>
+        </div>
+        <div class="case-study-section">
+          <h3>Solution</h3>
+          <p id="projectModalSolution"></p>
+        </div>
+        <div class="case-study-section">
+          <h3>Tech Stack</h3>
+          <div id="projectModalStack" class="badge-group"></div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <button id="closeProjectModal" type="button" class="btn btn-primary">Close Case Study</button>
+        </div>
+      </div>
     </div>
   </main>
 

@@ -7,6 +7,60 @@ function prefersReducedMotion() {
   return document.documentElement.getAttribute('data-motion') === 'reduced';
 }
 
+function showToast(message) {
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container';
+    container.setAttribute('aria-live', 'polite');
+    container.setAttribute('aria-atomic', 'true');
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  container.appendChild(toast);
+
+  requestAnimationFrame(() => toast.classList.add('show'));
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 260);
+  }, 2600);
+}
+
+async function copyToClipboard(text, btnEl) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+    }
+
+    if (btnEl) {
+      const original = btnEl.textContent;
+      btnEl.textContent = 'Copied ✓';
+      btnEl.classList.add('copied');
+      setTimeout(() => {
+        btnEl.textContent = original;
+        btnEl.classList.remove('copied');
+      }, 1800);
+    }
+    showToast(`Copied "${text}" to clipboard`);
+  } catch (err) {
+    showToast('Could not copy to clipboard');
+  }
+}
+
 function openModal(modal, triggerEl) {
   if (!modal) return;
   lastFocusedTrigger = triggerEl || document.activeElement;
@@ -141,8 +195,22 @@ function initGlobalFeatures() {
     });
   }
 
-  // 5. Global Keyboard Shortcuts (Escape for modals/menu + Physical Keys for Virtual Keyboard)
+  // 5. Command Palette (Ctrl+K / Cmd+K Accelerator — Shneiderman's Golden Rules)
+  initCommandPalette();
+
+  // 6. Global Keyboard Shortcuts (Ctrl+K, Escape for modals/menu, Physical Keys for Virtual Keyboard)
   document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const palette = document.getElementById('cmdPalette');
+      if (palette?.classList.contains('open')) {
+        closeModal(palette);
+      } else {
+        openCommandPalette();
+      }
+      return;
+    }
+
     if (e.key === 'Escape') {
       const openDialog = document.querySelector('.modal-backdrop.open');
       if (openDialog) {
@@ -170,6 +238,168 @@ function initGlobalFeatures() {
     if (matchedBtn) {
       e.preventDefault();
       pressVirtualKey(matchedBtn);
+    }
+  });
+}
+
+function getCommandActions() {
+  const isReduced = prefersReducedMotion();
+  return [
+    { label: 'Go to 01. Home', tag: 'Page', run: () => navigateTo('index.html') },
+    { label: 'Go to 02. About & Qualities', tag: 'Page', run: () => navigateTo('about.html') },
+    { label: 'Go to 03. Academic History', tag: 'Page', run: () => navigateTo('academic.html') },
+    { label: 'Go to 04. Projects & Case Studies', tag: 'Page', run: () => navigateTo('projects.html') },
+    { label: 'Go to 05. Multimedia Showcase', tag: 'Page', run: () => navigateTo('showcase.html') },
+    { label: 'Go to 06. Contact & Resume', tag: 'Page', run: () => navigateTo('contact.html') },
+    {
+      label: 'Toggle Dark / Light Theme',
+      tag: 'Action',
+      run: () => {
+        document.getElementById('themeToggle')?.click();
+        const theme = document.documentElement.getAttribute('data-theme');
+        showToast(`Switched to ${theme} theme`);
+      },
+    },
+    {
+      label: isReduced ? 'Enable Animations' : 'Enable Reduced Motion',
+      tag: 'Accessibility',
+      run: () => {
+        const next = prefersReducedMotion() ? 'normal' : 'reduced';
+        document.documentElement.setAttribute('data-motion', next);
+        localStorage.setItem('portfolio-motion', next);
+        showToast(next === 'reduced' ? 'Reduced motion enabled' : 'Animations enabled');
+      },
+    },
+    {
+      label: 'Copy Email (fauz14dabi@yahoo.com)',
+      tag: 'Contact',
+      run: () => copyToClipboard('fauz14dabi@yahoo.com'),
+    },
+    {
+      label: 'Open GitHub Profile (p0poj1)',
+      tag: 'External',
+      run: () => window.open('https://github.com/p0poj1', '_blank', 'noopener,noreferrer'),
+    },
+  ];
+}
+
+let cmdSelectedIndex = 0;
+
+function renderCommandList(query = '') {
+  const listEl = document.getElementById('cmdList');
+  if (!listEl) return;
+
+  const q = query.toLowerCase().trim();
+  const actions = getCommandActions().filter(
+    (item) => !q || item.label.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q)
+  );
+
+  listEl.innerHTML = '';
+  cmdSelectedIndex = 0;
+
+  if (actions.length === 0) {
+    const empty = document.createElement('li');
+    empty.className = 'status-text';
+    empty.style.padding = '0.75rem';
+    empty.style.marginBottom = '0';
+    empty.textContent = 'No matching commands found.';
+    listEl.appendChild(empty);
+    return;
+  }
+
+  actions.forEach((action, idx) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `cmd-item${idx === 0 ? ' is-selected' : ''}`;
+    btn.innerHTML = `<span>${action.label}</span><span class="cmd-item-tag">${action.tag}</span>`;
+    btn.addEventListener('click', () => {
+      closeModal(document.getElementById('cmdPalette'));
+      action.run();
+    });
+    li.appendChild(btn);
+    listEl.appendChild(li);
+  });
+}
+
+function openCommandPalette(triggerEl) {
+  const palette = document.getElementById('cmdPalette');
+  const input = document.getElementById('cmdInput');
+  if (!palette || !input) return;
+
+  input.value = '';
+  renderCommandList('');
+  openModal(palette, triggerEl);
+  input.focus();
+}
+
+function initCommandPalette() {
+  const savedMotion = localStorage.getItem('portfolio-motion');
+  if (savedMotion === 'reduced') {
+    document.documentElement.setAttribute('data-motion', 'reduced');
+  }
+
+  // Inject quick-open button into navbar actions
+  const navActions = document.querySelector('.nav-actions');
+  if (navActions && !document.getElementById('openCmdPalette')) {
+    const cmdBtn = document.createElement('button');
+    cmdBtn.id = 'openCmdPalette';
+    cmdBtn.type = 'button';
+    cmdBtn.className = 'icon-btn cmd-trigger';
+    cmdBtn.setAttribute('aria-haspopup', 'dialog');
+    cmdBtn.setAttribute('aria-controls', 'cmdPalette');
+    cmdBtn.setAttribute('aria-label', 'Open command palette');
+    cmdBtn.innerHTML = '<span>⌘</span><span class="cmd-kbd">Ctrl K</span>';
+    cmdBtn.addEventListener('click', () => openCommandPalette(cmdBtn));
+    navActions.prepend(cmdBtn);
+  }
+
+  if (document.getElementById('cmdPalette')) return;
+
+  const palette = document.createElement('div');
+  palette.id = 'cmdPalette';
+  palette.className = 'modal-backdrop';
+  palette.setAttribute('role', 'dialog');
+  palette.setAttribute('aria-modal', 'true');
+  palette.setAttribute('aria-label', 'Quick command palette');
+  palette.setAttribute('aria-hidden', 'true');
+  palette.innerHTML = `
+    <div class="modal-box cmd-palette-box">
+      <input type="search" id="cmdInput" class="cmd-input" placeholder="Type a command or page (e.g. Projects, Theme, Copy)..." aria-label="Filter commands" />
+      <ul id="cmdList" class="cmd-list" role="listbox"></ul>
+      <div class="cmd-footer-hint">
+        <span>↑↓ Navigate &bull; ↵ Run &bull; Esc Close</span>
+        <span>Command Palette</span>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(palette);
+
+  palette.addEventListener('click', (e) => {
+    if (e.target === palette) closeModal(palette);
+  });
+
+  const input = document.getElementById('cmdInput');
+  input.addEventListener('input', () => renderCommandList(input.value));
+  input.addEventListener('keydown', (e) => {
+    const items = Array.from(document.querySelectorAll('#cmdList .cmd-item'));
+    if (items.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      items[cmdSelectedIndex]?.classList.remove('is-selected');
+      cmdSelectedIndex = (cmdSelectedIndex + 1) % items.length;
+      items[cmdSelectedIndex]?.classList.add('is-selected');
+      items[cmdSelectedIndex]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      items[cmdSelectedIndex]?.classList.remove('is-selected');
+      cmdSelectedIndex = (cmdSelectedIndex - 1 + items.length) % items.length;
+      items[cmdSelectedIndex]?.classList.add('is-selected');
+      items[cmdSelectedIndex]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      items[cmdSelectedIndex]?.click();
     }
   });
 }
@@ -366,7 +596,7 @@ function initPageFeatures() {
 
       card.classList.remove('filter-entering');
       if (isVisible) {
-        card.style.display = 'block';
+        card.style.display = 'flex';
         if (animate && !prefersReducedMotion()) {
           card.style.animationDelay = `${Math.min(visibleCount, 5) * 45}ms`;
           void card.offsetWidth;
@@ -404,6 +634,49 @@ function initPageFeatures() {
 
   if (projectCards.length > 0) {
     filterProjects(false);
+  }
+
+  // 1b. Project Case-Study Modal (Projects Page)
+  const caseStudyBtns = document.querySelectorAll('.case-study-trigger');
+  const projectModal = document.getElementById('projectModal');
+  const closeProjectModal = document.getElementById('closeProjectModal');
+
+  if (projectModal && caseStudyBtns.length > 0) {
+    const eyebrowEl = document.getElementById('projectModalEyebrow');
+    const titleEl = document.getElementById('projectModalTitle');
+    const roleEl = document.getElementById('projectModalRole');
+    const problemEl = document.getElementById('projectModalProblem');
+    const solutionEl = document.getElementById('projectModalSolution');
+    const stackEl = document.getElementById('projectModalStack');
+
+    caseStudyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (eyebrowEl) eyebrowEl.textContent = btn.dataset.eyebrow || 'CASE STUDY';
+        if (titleEl) titleEl.textContent = btn.dataset.title || '';
+        if (roleEl) roleEl.textContent = btn.dataset.role ? `Role: ${btn.dataset.role}` : '';
+        if (problemEl) problemEl.textContent = btn.dataset.problem || '';
+        if (solutionEl) solutionEl.textContent = btn.dataset.solution || '';
+        if (stackEl) {
+          stackEl.innerHTML = '';
+          (btn.dataset.stack || '')
+            .split(',')
+            .map((item) => item.trim())
+            .filter(Boolean)
+            .forEach((tag) => {
+              const span = document.createElement('span');
+              span.className = 'badge';
+              span.textContent = tag;
+              stackEl.appendChild(span);
+            });
+        }
+        openModal(projectModal, btn);
+      });
+    });
+
+    closeProjectModal?.addEventListener('click', () => closeModal(projectModal));
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeModal(projectModal);
+    });
   }
 
   // 2. Multimedia Lightbox Preview (Showcase Page)
@@ -461,6 +734,14 @@ function initPageFeatures() {
       contactForm.reset();
     });
   }
+
+  // 4b. One-Click Copy Buttons (Contact Page)
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.copy;
+      if (value) copyToClipboard(value, btn);
+    });
+  });
 
   // 5. Initialize Page Animations
   initScrollReveals();
