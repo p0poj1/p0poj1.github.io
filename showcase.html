@@ -40,22 +40,42 @@
       <div class="card">
         <span class="eyebrow">INTERACTIVE DIAGRAM</span>
         <h3>3-Tier Web &amp; Database Architecture</h3>
-        <svg viewBox="0 0 420 150" role="img" aria-label="3-tier architecture diagram connecting Client UI to Laravel or C++ logic layer to MySQL database" style="width:100%; height:auto; margin:1rem 0; background:var(--bg-primary); border-radius:8px; border:1px solid var(--border);">
-          <rect x="20" y="45" width="105" height="60" rx="8" fill="#0284c7" />
-          <text x="72" y="79" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Client UI</text>
-          <line x1="125" y1="75" x2="158" y2="75" stroke="#38bdf8" stroke-width="2" />
-          <rect x="158" y="45" width="105" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" />
-          <text x="210" y="79" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Laravel / C++</text>
-          <line x1="263" y1="75" x2="295" y2="75" stroke="#38bdf8" stroke-width="2" />
-          <rect x="295" y="45" width="105" height="60" rx="8" fill="#10b981" />
-          <text x="347" y="79" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">MySQL DB</text>
+        <svg id="archSvg" viewBox="0 0 420 150" role="img" aria-label="3-tier architecture diagram connecting Client UI to Laravel or C++ logic layer to MySQL database" style="width:100%; height:auto; margin:1rem 0; background:var(--bg-primary); border-radius:8px; border:1px solid var(--border);">
+          <defs>
+            <filter id="packetGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <line x1="125" y1="75" x2="158" y2="75" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
+          <line x1="263" y1="75" x2="295" y2="75" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
+          <g class="arch-node" data-node="client">
+            <rect x="20" y="45" width="105" height="60" rx="8" fill="#0284c7" />
+            <text x="72" y="79" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Client UI</text>
+          </g>
+          <g class="arch-node" data-node="server">
+            <rect x="158" y="45" width="105" height="60" rx="8" fill="#1e293b" stroke="#38bdf8" />
+            <text x="210" y="79" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Laravel / C++</text>
+          </g>
+          <g class="arch-node" data-node="db">
+            <rect x="295" y="45" width="105" height="60" rx="8" fill="#10b981" />
+            <text x="347" y="79" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">MySQL DB</text>
+          </g>
+          <circle id="archPacket" cx="72" cy="75" r="6" fill="#38bdf8" filter="url(#packetGlow)" opacity="0" />
         </svg>
-        <button type="button" class="btn btn-outline preview-trigger"
-          aria-haspopup="dialog" aria-controls="mediaLightbox"
-          data-title="3-Tier Application Architecture"
-          data-desc="Separates presentation (HTML/CSS/JS or C++ CLI), business logic (Laravel controllers / validation loops), and normalized MySQL storage for maintainability and security.">
-          Inspect Architecture Details
-        </button>
+        <p id="archStatus" class="arch-status" role="status" aria-live="polite">Ready — click "Simulate Request" to trace a live request.</p>
+        <div class="card-actions">
+          <button id="simulateArchBtn" type="button" class="btn btn-primary">▶ Simulate Request</button>
+          <button type="button" class="btn btn-outline preview-trigger"
+            aria-haspopup="dialog" aria-controls="mediaLightbox"
+            data-title="3-Tier Application Architecture"
+            data-desc="Separates presentation (HTML/CSS/JS or C++ CLI), business logic (Laravel controllers / validation loops), and normalized MySQL storage for maintainability and security.">
+            Inspect Architecture Details
+          </button>
+        </div>
       </div>
 
       <!-- Interactive Artifact 2: Dual-Legend Virtual Keyboard Mini-Demo -->
@@ -66,13 +86,13 @@
         <label for="kbdOutput" class="sr-only">Virtual Arabic keyboard output</label>
         <input type="text" id="kbdOutput" class="form-control" readonly dir="rtl" placeholder="Typed Arabic characters appear here..." style="margin-bottom:0.8rem; text-align:right; font-size:1.1rem;" />
         <div class="kbd-pad" role="group" aria-label="Dual-legend Arabic virtual keyboard">
-          <button type="button" class="icon-btn kbd-key" data-char="ض">ض (Q)</button>
-          <button type="button" class="icon-btn kbd-key" data-char="ص">ص (W)</button>
-          <button type="button" class="icon-btn kbd-key" data-char="ث">ث (E)</button>
-          <button type="button" class="icon-btn kbd-key" data-char="ق">ق (R)</button>
-          <button type="button" class="icon-btn kbd-key" data-char="ف">ف (T)</button>
-          <button type="button" class="icon-btn kbd-key" data-char=" ">Space</button>
-          <button type="button" class="icon-btn kbd-key" data-action="backspace" aria-label="Backspace">⌫</button>
+          <button type="button" class="icon-btn kbd-key" data-key="q" data-char="ض">ض (Q)</button>
+          <button type="button" class="icon-btn kbd-key" data-key="w" data-char="ص">ص (W)</button>
+          <button type="button" class="icon-btn kbd-key" data-key="e" data-char="ث">ث (E)</button>
+          <button type="button" class="icon-btn kbd-key" data-key="r" data-char="ق">ق (R)</button>
+          <button type="button" class="icon-btn kbd-key" data-key="t" data-char="ف">ف (T)</button>
+          <button type="button" class="icon-btn kbd-key" data-key=" " data-char=" ">Space</button>
+          <button type="button" class="icon-btn kbd-key" data-key="backspace" data-action="backspace" aria-label="Backspace">⌫</button>
           <button type="button" class="icon-btn kbd-key" data-action="clear">Clear</button>
         </div>
         <button type="button" class="btn btn-outline preview-trigger"
