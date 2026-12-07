@@ -7,24 +7,28 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <nav class="navbar">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar" aria-label="Primary navigation">
     <div class="nav-container">
       <a href="index.html" class="brand"><span>&lt;/&gt;</span> FauziAdabi</a>
-      <ul class="nav-links">
+      <div class="nav-actions">
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle color theme">☀️ Light</button>
+        <button id="menuToggle" type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+      <ul id="navLinks" class="nav-links">
         <li><a href="index.html">01. Home</a></li>
         <li><a href="about.html">02. About &amp; Qualities</a></li>
         <li><a href="academic.html">03. Academic</a></li>
         <li><a href="projects.html">04. Projects</a></li>
         <li><a href="showcase.html">05. Multimedia</a></li>
-        <li><a href="contact.html" class="active">06. Contact</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">06. Contact</a></li>
       </ul>
-      <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn">☀️ Light</button>
-      </div>
     </div>
   </nav>
 
-  <main class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <div class="page-header">
       <span class="eyebrow">06. CONNECT &amp; HIRE</span>
       <h1>Contact Details &amp; Curriculum Vitae</h1>
@@ -35,35 +39,35 @@
       <!-- Direct Contact & Quick Resume -->
       <div class="card">
         <h2>Direct Contact Information</h2>
-        <ul style="list-style:none; display:grid; gap:0.9rem; margin:1.2rem 0 1.8rem; color:var(--text-secondary);">
+        <ul class="contact-list">
           <li><strong style="color:var(--text-primary);">Full Name:</strong> Muhammad Fauzi Adabi</li>
           <li><strong style="color:var(--text-primary);">Institution:</strong> Universiti Teknikal Malaysia Melaka (UTeM)</li>
           <li><strong style="color:var(--text-primary);">Base Location:</strong> Durian Tunggal, Melaka / Johor Bahru, Johor</li>
-          <li><strong style="color:var(--text-primary);">Email:</strong> fauzi.adabi@student.utem.edu.my</li>
-          <li><strong style="color:var(--text-primary);">GitHub:</strong> github.com/fauziadabi</li>
+          <li><strong style="color:var(--text-primary);">Email:</strong> <a class="inline-link" href="mailto:fauzi.adabi@student.utem.edu.my">fauzi.adabi@student.utem.edu.my</a></li>
+          <li><strong style="color:var(--text-primary);">GitHub:</strong> <a class="inline-link" href="https://github.com/fauziadabi" target="_blank" rel="noopener noreferrer">github.com/fauziadabi</a></li>
         </ul>
 
-        <button onclick="window.print()" class="btn btn-outline">🖨️ Print / Save Page as PDF Resume</button>
+        <button type="button" onclick="window.print()" class="btn btn-outline no-print">🖨️ Print / Save Page as PDF Resume</button>
       </div>
 
       <!-- Validated Interactive Contact Form -->
-      <div class="card">
+      <div class="card no-print">
         <h2>Send a Direct Message</h2>
         <form id="contactForm" novalidate>
           <div class="form-group">
             <label for="senderName">Your Name</label>
-            <input type="text" id="senderName" class="form-control" placeholder="e.g. Dr. Ahmad / Hiring Manager" required />
+            <input type="text" id="senderName" class="form-control" autocomplete="name" placeholder="e.g. Dr. Ahmad / Hiring Manager" required />
           </div>
           <div class="form-group">
             <label for="senderEmail">Email Address</label>
-            <input type="email" id="senderEmail" class="form-control" placeholder="name@organization.com" required />
+            <input type="email" id="senderEmail" class="form-control" autocomplete="email" placeholder="name@organization.com" required />
           </div>
           <div class="form-group">
             <label for="senderMsg">Message</label>
             <textarea id="senderMsg" rows="4" class="form-control" placeholder="Write your inquiry or feedback here..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
-          <div id="formFeedback" class="feedback-msg"></div>
+          <div id="formFeedback" class="feedback-msg" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>

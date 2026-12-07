@@ -7,24 +7,28 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <nav class="navbar">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar" aria-label="Primary navigation">
     <div class="nav-container">
       <a href="index.html" class="brand"><span>&lt;/&gt;</span> FauziAdabi</a>
-      <ul class="nav-links">
+      <div class="nav-actions">
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle color theme">☀️ Light</button>
+        <button id="menuToggle" type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+      <ul id="navLinks" class="nav-links">
         <li><a href="index.html">01. Home</a></li>
         <li><a href="about.html">02. About &amp; Qualities</a></li>
         <li><a href="academic.html">03. Academic</a></li>
         <li><a href="projects.html">04. Projects</a></li>
-        <li><a href="showcase.html" class="active">05. Multimedia</a></li>
+        <li><a href="showcase.html" class="active" aria-current="page">05. Multimedia</a></li>
         <li><a href="contact.html">06. Contact</a></li>
       </ul>
-      <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn">☀️ Light</button>
-      </div>
     </div>
   </nav>
 
-  <main class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <div class="page-header">
       <span class="eyebrow">05. MULTIMEDIA &amp; INTERACTIVE ARTIFACTS</span>
       <h1>Visual Artifacts, Diagrams &amp; UI Demos</h1>
@@ -36,7 +40,7 @@
       <div class="card">
         <span class="eyebrow">INTERACTIVE DIAGRAM</span>
         <h3>3-Tier Web &amp; Database Architecture</h3>
-        <svg viewBox="0 0 420 150" style="width:100%; height:auto; margin:1rem 0; background:var(--bg-primary); border-radius:8px; border:1px solid var(--border);">
+        <svg viewBox="0 0 420 150" role="img" aria-label="3-tier architecture diagram connecting Client UI to Laravel or C++ logic layer to MySQL database" style="width:100%; height:auto; margin:1rem 0; background:var(--bg-primary); border-radius:8px; border:1px solid var(--border);">
           <rect x="20" y="45" width="105" height="60" rx="8" fill="#0284c7" />
           <text x="72" y="79" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Client UI</text>
           <line x1="125" y1="75" x2="158" y2="75" stroke="#38bdf8" stroke-width="2" />
@@ -46,7 +50,8 @@
           <rect x="295" y="45" width="105" height="60" rx="8" fill="#10b981" />
           <text x="347" y="79" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">MySQL DB</text>
         </svg>
-        <button class="btn btn-outline preview-trigger"
+        <button type="button" class="btn btn-outline preview-trigger"
+          aria-haspopup="dialog" aria-controls="mediaLightbox"
           data-title="3-Tier Application Architecture"
           data-desc="Separates presentation (HTML/CSS/JS or C++ CLI), business logic (Laravel controllers / validation loops), and normalized MySQL storage for maintainability and security.">
           Inspect Architecture Details
@@ -57,18 +62,21 @@
       <div class="card">
         <span class="eyebrow">HCI INPUT PROTOTYPE</span>
         <h3>Dual-Legend Virtual Arabic / QWERTY Pad</h3>
-        <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.8rem;">Click any key below to test immediate visual &amp; text output feedback:</p>
-        <input type="text" id="kbdOutput" class="form-control" readonly placeholder="Typed Arabic characters appear here..." style="margin-bottom:0.8rem; text-align:right; font-size:1.1rem;" />
-        <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:1rem;">
-          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ض'">ض (Q)</button>
-          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ص'">ص (W)</button>
-          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ث'">ث (E)</button>
-          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ق'">ق (R)</button>
-          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += 'ف'">ف (T)</button>
-          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value += ' '">Space</button>
-          <button type="button" class="icon-btn" onclick="document.getElementById('kbdOutput').value = ''">Clear</button>
+        <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.8rem;">Tap or click any key below to test immediate visual &amp; text output feedback:</p>
+        <label for="kbdOutput" class="sr-only">Virtual Arabic keyboard output</label>
+        <input type="text" id="kbdOutput" class="form-control" readonly dir="rtl" placeholder="Typed Arabic characters appear here..." style="margin-bottom:0.8rem; text-align:right; font-size:1.1rem;" />
+        <div class="kbd-pad" role="group" aria-label="Dual-legend Arabic virtual keyboard">
+          <button type="button" class="icon-btn kbd-key" data-char="ض">ض (Q)</button>
+          <button type="button" class="icon-btn kbd-key" data-char="ص">ص (W)</button>
+          <button type="button" class="icon-btn kbd-key" data-char="ث">ث (E)</button>
+          <button type="button" class="icon-btn kbd-key" data-char="ق">ق (R)</button>
+          <button type="button" class="icon-btn kbd-key" data-char="ف">ف (T)</button>
+          <button type="button" class="icon-btn kbd-key" data-char=" ">Space</button>
+          <button type="button" class="icon-btn kbd-key" data-action="backspace" aria-label="Backspace">⌫</button>
+          <button type="button" class="icon-btn kbd-key" data-action="clear">Clear</button>
         </div>
-        <button class="btn btn-outline preview-trigger"
+        <button type="button" class="btn btn-outline preview-trigger"
+          aria-haspopup="dialog" aria-controls="mediaLightbox"
           data-title="Dual-Legend Virtual Keyboard HCI Rationale"
           data-desc="Reduces cognitive load for non-native typists by pairing standard QWERTY physical key legends with Arabic glyphs directly on each keycap.">
           View HCI Design Notes
@@ -88,16 +96,16 @@
         <p style="color:var(--text-secondary); font-size:0.9rem;">Tip: Drop any local <code>demo.mp4</code> into an <code>assets/</code> folder and link it via <code>&lt;video controls src="assets/demo.mp4"&gt;</code>.</p>
       </div>
     </div>
-  </main>
 
-  <div id="mediaLightbox" class="modal-backdrop">
-    <div class="modal-box">
-      <span class="eyebrow">ARTIFACT INSPECTOR</span>
-      <h2 id="lightboxTitle">Title</h2>
-      <p id="lightboxDesc" style="color:var(--text-secondary); margin:1rem 0 1.5rem;"></p>
-      <button id="closeLightbox" class="btn btn-primary">Close Preview</button>
+    <div id="mediaLightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+      <div class="modal-box">
+        <span class="eyebrow">ARTIFACT INSPECTOR</span>
+        <h2 id="lightboxTitle">Title</h2>
+        <p id="lightboxDesc" style="color:var(--text-secondary); margin:1rem 0 1.5rem;"></p>
+        <button id="closeLightbox" type="button" class="btn btn-primary">Close Preview</button>
+      </div>
     </div>
-  </div>
+  </main>
 
   <footer>
     <p>Muhammad Fauzi Adabi &bull; BITM2313 Human-Computer Interaction</p>

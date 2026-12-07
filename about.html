@@ -7,24 +7,28 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <nav class="navbar">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar" aria-label="Primary navigation">
     <div class="nav-container">
       <a href="index.html" class="brand"><span>&lt;/&gt;</span> FauziAdabi</a>
-      <ul class="nav-links">
+      <div class="nav-actions">
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle color theme">☀️ Light</button>
+        <button id="menuToggle" type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+      <ul id="navLinks" class="nav-links">
         <li><a href="index.html">01. Home</a></li>
-        <li><a href="about.html" class="active">02. About &amp; Qualities</a></li>
+        <li><a href="about.html" class="active" aria-current="page">02. About &amp; Qualities</a></li>
         <li><a href="academic.html">03. Academic</a></li>
         <li><a href="projects.html">04. Projects</a></li>
         <li><a href="showcase.html">05. Multimedia</a></li>
         <li><a href="contact.html">06. Contact</a></li>
       </ul>
-      <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn">☀️ Light</button>
-      </div>
     </div>
   </nav>
 
-  <main class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <div class="page-header">
       <span class="eyebrow">02. PERSONAL PROFILE</span>
       <h1>About Me &amp; Personal Qualities</h1>

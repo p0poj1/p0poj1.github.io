@@ -1,53 +1,67 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhammad Fauzi Adabi | Software Engineering Portfolio</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="brand"><span>&lt;/&gt;</span> FauziAdabi</a>
-      <ul class="nav-links">
-        <li><a href="index.html" class="active">01. Home</a></li>
-        <li><a href="about.html">02. About &amp; Qualities</a></li>
-        <li><a href="academic.html">03. Academic</a></li>
-        <li><a href="projects.html">04. Projects</a></li>
-        <li><a href="showcase.html">05. Multimedia</a></li>
-        <li><a href="contact.html">06. Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button id="openHciModal" class="icon-btn">HCI Design Notes</button>
-        <button id="themeToggle" class="icon-btn">☀️ Light</button>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="nav-container">
+        <a href="index.html" class="brand"><span>&lt;/&gt;</span> FauziAdabi</a>
+          <div class="nav-actions">
+            <button id="openHciModal" type="button" class="icon-btn" aria-haspopup="dialog" aria-controls="hciModal">
+              <span class="btn-label-desktop">HCI Design Notes</span>
+              <span class="btn-label-mobile" aria-hidden="true">HCI</span>
+            </button>
+            <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle color theme">☀️ Light</button>
+            <button id="menuToggle" type="button" class="icon-btn menu-toggle" aria-expanded="false"
+              aria-controls="navLinks" aria-label="Toggle navigation menu">
+              <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+          </div>
+          <ul id="navLinks" class="nav-links">
+            <li><a href="index.html" class="active" aria-current="page">01. Home</a></li>
+            <li><a href="about.html">02. About &amp; Qualities</a></li>
+            <li><a href="academic.html">03. Academic</a></li>
+            <li><a href="projects.html">04. Projects</a></li>
+            <li><a href="showcase.html">05. Multimedia</a></li>
+            <li><a href="contact.html">06. Contact</a></li>
+          </ul>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <span class="eyebrow">Hi, my name is</span>
-        <h1>Muhammad Fauzi Adabi.</h1>
-        <h2 style="color: var(--text-secondary); font-weight: 600;">Building practical web, database &amp; software solutions.</h2>
-        <p class="subtitle" style="margin-top: 1rem;">
-          I am a Year 3 Computer Science &amp; Software Engineering undergraduate at <strong>Universiti Teknikal Malaysia Melaka (UTeM)</strong>, focused on full-stack web systems, database architecture, and user-centered interface design.
-        </p>
-        <div class="hero-cta">
-          <a href="projects.html" class="btn btn-primary">Explore My Projects →</a>
-          <a href="contact.html" class="btn btn-outline">Get In Touch</a>
-        </div>
-      </div>
+      <main id="main-content" class="container" tabindex="-1">
+        <section class="hero">
+          <div>
+            <span class="eyebrow">Hi, my name is</span>
+            <h1>Muhammad Fauzi Adabi.</h1>
+            <h2 style="color: var(--text-secondary); font-weight: 600;">Building practical web, database &amp; software
+              solutions.</h2>
+            <p class="subtitle" style="margin-top: 1rem;">
+              I am a Year 3 Computer Science &amp; Software Engineering undergraduate at <strong>Universiti Teknikal
+                Malaysia Melaka (UTeM)</strong>, focused on full-stack web systems, database architecture, and
+              user-centered interface design.
+            </p>
+            <div class="hero-cta">
+              <a href="projects.html" class="btn btn-primary">Explore My Projects →</a>
+              <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+            </div>
+          </div>
 
-      <div class="terminal-card">
-        <div class="terminal-dots">
-          <span style="background:#ef4444;"></span>
-          <span style="background:#f59e0b;"></span>
-          <span style="background:#10b981;"></span>
-        </div>
-        <p><span style="color:#38bdf8;">fauzi@utem</span>:<span style="color:#10b981;">~</span>$ cat profile.json</p>
-        <pre style="margin-top:0.75rem; color:#cbd5e1; overflow-x:auto;">{
+          <div class="terminal-card">
+            <div class="terminal-dots">
+              <span style="background:#ef4444;"></span>
+              <span style="background:#f59e0b;"></span>
+              <span style="background:#10b981;"></span>
+            </div>
+            <p><span style="color:#38bdf8;">fauzi@utem</span>:<span style="color:#10b981;">~</span>$ cat profile.json
+            </p>
+            <pre style="margin-top:0.75rem; color:#cbd5e1; overflow-x:auto;">{
   "name": "Muhammad Fauzi Adabi",
   "institution": "UTeM (FTMK)",
   "location": "Melaka / Johor Bahru, MY",
@@ -59,45 +73,56 @@
   ],
   "status": "Open for Software & Web Roles"
 }</pre>
-      </div>
-    </section>
+          </div>
+        </section>
 
-    <section class="grid-3">
-      <div class="card">
-        <span class="eyebrow">01 / EDUCATION</span>
-        <h3>UTeM &amp; Politeknik Mersing</h3>
-        <p style="color:var(--text-secondary); font-size:0.95rem;">Grounded in both practical ICT diploma training and bachelor-level software engineering principles.</p>
-      </div>
-      <div class="card">
-        <span class="eyebrow">02 / ENGINEERING</span>
-        <h3>Full-Stack &amp; Systems</h3>
-        <p style="color:var(--text-secondary); font-size:0.95rem;">Experience building Laravel web apps, C++ inventory engines, relational databases, and ML prototypes.</p>
-      </div>
-      <div class="card">
-        <span class="eyebrow">03 / HCI FOCUS</span>
-        <h3>Usability &amp; Clarity</h3>
-        <p style="color:var(--text-secondary); font-size:0.95rem;">Interfaces engineered with clear visual hierarchy, predictable navigation, and immediate user feedback.</p>
-      </div>
-    </section>
-  </main>
+        <section class="grid-3">
+          <div class="card">
+            <span class="eyebrow">01 / EDUCATION</span>
+            <h3>UTeM &amp; Politeknik Mersing</h3>
+            <p style="color:var(--text-secondary); font-size:0.95rem;">Grounded in both practical ICT diploma training
+              and bachelor-level software engineering principles.</p>
+          </div>
+          <div class="card">
+            <span class="eyebrow">02 / ENGINEERING</span>
+            <h3>Full-Stack &amp; Systems</h3>
+            <p style="color:var(--text-secondary); font-size:0.95rem;">Experience building Laravel web apps, C++
+              inventory engines, relational databases, and ML prototypes.</p>
+          </div>
+          <div class="card">
+            <span class="eyebrow">03 / HCI FOCUS</span>
+            <h3>Usability &amp; Clarity</h3>
+            <p style="color:var(--text-secondary); font-size:0.95rem;">Interfaces engineered with clear visual
+              hierarchy, predictable navigation, and immediate user feedback.</p>
+          </div>
+        </section>
+      </main>
 
-  <div id="hciModal" class="modal-backdrop">
-    <div class="modal-box">
-      <span class="eyebrow">BITM2313 HUMAN-COMPUTER INTERACTION</span>
-      <h2>HCI Principles Applied in This Portfolio</h2>
-      <ul style="margin: 1rem 0 1.5rem 1.25rem; color: var(--text-secondary); display:grid; gap:0.6rem;">
-        <li><strong>Fitts's Law:</strong> Primary buttons and navigation links maintain &ge;42px touch/click height with clear spacing.</li>
-        <li><strong>Gestalt Principles:</strong> Related metadata and tech tags are grouped by proximity and uniform card borders.</li>
-        <li><strong>Shneiderman's Golden Rules:</strong> Persistent top navigation provides visibility of system status (active tab) and reversible actions (theme toggle).</li>
-        <li><strong>Multiple Interaction Styles:</strong> Combines Menu Selection, Live Search/Filtering, Direct Manipulation (Modals), and Validated Form Fill-in.</li>
-      </ul>
-      <button id="closeHciModal" class="btn btn-primary">Close Notes</button>
-    </div>
-  </div>
+        <div id="hciModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hciModalTitle"
+          aria-hidden="true">
+          <div class="modal-box">
+            <span class="eyebrow">BITM2313 HUMAN-COMPUTER INTERACTION</span>
+            <h2 id="hciModalTitle">HCI Principles Applied in This Portfolio</h2>
+            <ul style="margin: 1rem 0 1.5rem 1.25rem; color: var(--text-secondary); display:grid; gap:0.6rem;">
+              <li><strong>Fitts's Law:</strong> Primary buttons and navigation links maintain &ge;44px touch/click
+                height with clear spacing across desktop and mobile.</li>
+              <li><strong>Gestalt Principles:</strong> Related metadata and tech tags are grouped by proximity and
+                uniform card borders.</li>
+              <li><strong>Shneiderman's Golden Rules:</strong> Persistent top navigation provides visibility of system
+                status (active tab) and reversible actions (theme toggle).</li>
+              <li><strong>Multiple Interaction Styles:</strong> Combines Menu Selection, Live Search/Filtering, Direct
+                Manipulation (Modals), and Validated Form Fill-in.</li>
+              <li><strong>Accessibility (WCAG):</strong> Includes skip links, keyboard focus rings, ARIA
+                dialog/navigation states, and reduced-motion support.</li>
+            </ul>
+            <button id="closeHciModal" type="button" class="btn btn-primary">Close Notes</button>
+          </div>
+        </div>
 
-  <footer>
-    <p>Designed &amp; Built by Muhammad Fauzi Adabi &bull; BITM2313 Human-Computer Interaction Portfolio</p>
-  </footer>
-  <script src="js/main.js"></script>
+        <footer>
+          <p>Designed &amp; Built by Muhammad Fauzi Adabi &bull; BITM2313 Human-Computer Interaction Portfolio</p>
+        </footer>
+        <script src="js/main.js"></script>
 </body>
+
 </html>

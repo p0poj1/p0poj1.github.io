@@ -7,24 +7,28 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <nav class="navbar">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar" aria-label="Primary navigation">
     <div class="nav-container">
       <a href="index.html" class="brand"><span>&lt;/&gt;</span> FauziAdabi</a>
-      <ul class="nav-links">
+      <div class="nav-actions">
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Toggle color theme">☀️ Light</button>
+        <button id="menuToggle" type="button" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
+          <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+      <ul id="navLinks" class="nav-links">
         <li><a href="index.html">01. Home</a></li>
         <li><a href="about.html">02. About &amp; Qualities</a></li>
         <li><a href="academic.html">03. Academic</a></li>
-        <li><a href="projects.html" class="active">04. Projects</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">04. Projects</a></li>
         <li><a href="showcase.html">05. Multimedia</a></li>
         <li><a href="contact.html">06. Contact</a></li>
       </ul>
-      <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn">☀️ Light</button>
-      </div>
     </div>
   </nav>
 
-  <main class="container">
+  <main id="main-content" class="container" tabindex="-1">
     <div class="page-header">
       <span class="eyebrow">04. SELECTED WORKS</span>
       <h1>University, Technical &amp; Freelance Projects</h1>
@@ -33,15 +37,16 @@
 
     <!-- Interactive Menu Selection + Live Search -->
     <div class="controls-bar">
-      <div class="filter-tabs">
-        <button class="filter-btn active" data-filter="all">All Works (6)</button>
-        <button class="filter-btn" data-filter="web">Web &amp; Systems</button>
-        <button class="filter-btn" data-filter="cpp">C++ &amp; Database</button>
-        <button class="filter-btn" data-filter="ai">AI &amp; Design</button>
-        <button class="filter-btn" data-filter="freelance">Freelance</button>
+      <div class="filter-tabs" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Works (6)</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Systems</button>
+        <button type="button" class="filter-btn" data-filter="cpp" aria-pressed="false">C++ &amp; Database</button>
+        <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; Design</button>
+        <button type="button" class="filter-btn" data-filter="freelance" aria-pressed="false">Freelance</button>
       </div>
-      <input type="text" id="projectSearch" class="search-input" placeholder="Search tech (e.g. Laravel, MySQL, C++)..." />
+      <input type="search" id="projectSearch" class="search-input" aria-label="Search projects by technology or keyword" placeholder="Search tech (e.g. Laravel, MySQL, C++)..." />
     </div>
+    <p id="projectStatus" class="status-text" role="status" aria-live="polite"></p>
 
     <div class="grid-2">
       <article class="card project-card" data-category="web">
